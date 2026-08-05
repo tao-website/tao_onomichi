@@ -1,0 +1,103 @@
+body {
+  color: #4A3636;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+  background-color: #E9F6F8;
+  font-style: normal;
+}
+@media screen and (min-width:768px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+a:hover {
+  opacity: 0.8;
+  color: #67B0C7;
+  -webkit-transition: opacity, color, 0.3s ease;
+  transition: opacity, color, 0.3s ease;
+}
+
+@media screen and (min-width:768px) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.fade-in-up {
+  opacity: 0;
+  -webkit-transform: translateY(24px);
+          transform: translateY(24px);
+  -webkit-transition: opacity 2s, -webkit-transform 2s;
+  transition: opacity 2s, -webkit-transform 2s;
+  transition: opacity 2s, transform 2s;
+  transition: opacity 2s, transform 2s, -webkit-transform 2s;
+}
+.fade-in-up.is-in-view {
+  opacity: 1;
+  -webkit-transform: translateY(0);
+          transform: translateY(0);
+}
+
+@media screen and (max-width:767px) {
+  .u-hidden--sp {
+    display: none;
+  }
+}
+
+@media screen and (min-width:768px) {
+  .u-hidden--pc {
+    display: none;
+  }
+}
+
+.u-fade-in-up {
+  opacity: 0;
+  -webkit-transform: translateY(24px);
+          transform: translateY(24px);
+  -webkit-transition: opacity 2s, -webkit-transform 2s;
+  transition: opacity 2s, -webkit-transform 2s;
+  transition: opacity 2s, transform 2s;
+  transition: opacity 2s, transform 2s, -webkit-transform 2s;
+}
+.u-fade-in-up.is-in-view {
+  opacity: 1;
+  -webkit-transform: translateY(0);
+          transform: translateY(0);
+}
+
+.u-font-radius100 {
+  font-size: 30.458px;
+  font-weight: 700;
+  font-family: "Noto Sans Javanese";
+  line-height: 1.25;
+}
+
+.u-font-yellow {
+  color: #FFEE56;
+}
+
+.u-font-accent-yellow {
+  font-family: "Noto Sans Javanese";
+  font-size: 30.458px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #FFEE56;
+}
+@media screen and (min-width:768px) {
+  .u-font-accent-yellow {
+    font-size: 49.84px;
+  }
+}
+
+.u-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.u-bold {
+  font-weight: 700;
+}
