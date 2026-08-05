@@ -1,0 +1,307 @@
+//共通ボタン等の共通パーツ
+@use "./foundation/base" as *;
+@use "./foundation/mixin" as *;
+@use "./foundation/variable" as *;
+@use "./foundation/reset" as *;
+
+
+.c-button{
+    padding: 4px 22px 6px 22px;
+    font-weight: 700;
+    border-radius: 40px;
+    border: 2px solid $color-grayscale__brown;
+    background:$color-grayscale__white;
+    box-shadow: 0 4px 0 0 $color-grayscale__brown;
+    display: block;
+    margin: 0 auto 4px auto;
+
+    &:hover{
+        background-color: $color-accent__yellow;
+        transition: background-color 0.3s ease;
+        
+    }
+
+
+    &__section-bottom{
+
+        
+        @include mq(pc){
+            max-width: 450px;
+            font-size: 20px;
+            padding: 7px 40px 12px;
+
+            margin: 0 auto 3px;
+        }
+
+    }
+}
+
+
+
+
+//小見出し
+//SP 小見出しのテキスト＝Bold / 12px / 160%
+//PC 小見出しのテキスト＝Bold / 16px / 160%
+
+.c-heading--sm{
+    font-size: 12px;
+    font-weight: 700;
+
+    @include mq(pc){
+        font-size: 16px;
+    }
+}
+
+//SP 中見出しのテキスト＝Bold / 14px / 160%
+//PC 中見出しのテキスト＝Bold / 20px / 160%
+.c-heading--md{
+    font-size: 14px;
+    font-weight: 700;
+
+    @include mq(pc){
+        font-size: 20px;
+    }
+}
+
+
+//各セクションのタイトルパーツ
+.c-head{
+
+}
+
+.c-icon{
+    width: 37.333px;
+    height: 37.333px;
+    display: block;
+    margin: 0 auto;
+    scale: 1;
+
+    @include mq(pc){
+        width: 48px;
+        height: 48px;
+    }
+}
+
+.c-title{
+    margin-top: 6px;
+    text-align: center;
+    width: 100%;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+
+    @include mq(pc){
+        margin-top: 8px;
+
+    }
+}
+
+.c-title-en{
+    display: block;
+    font-size: 16px;
+    font-family: $font-en-decoration;
+    line-height: 1.25;
+    
+
+    @include mq(pc){
+        font-size: 20px;
+    }
+
+}
+
+.c-title-ja{
+    display: block;
+    font-size: 20px;
+    font-family: $font-ja-decoration;
+    line-height: 1.25;
+    margin: 6px auto 0;
+    width: fit-content;
+    position: relative;
+
+    &:after{
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 6px;
+        bottom: -11px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: $color-accent__yellow;
+        
+    }
+
+
+
+    
+    @include mq(pc){
+        // margin-top: 8px;
+        font-size: 32px;
+        line-height: 1.25;
+        &:after{
+            bottom: -20px;
+        }
+    }
+
+}
+
+.c-pawpads{
+    width: 55px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 12.75px;
+
+
+
+    @include mq(pc){
+        width: 100px;
+        height: 220px;
+        gap: 23.37px;
+    }
+
+    &--base{
+
+        .c-pawpad{
+            &:nth-of-type(3),
+            &:nth-of-type(4){
+                margin-left: auto;
+                    opacity: 0.8;
+
+
+            }
+        }
+    }
+
+
+    &--rotate60deg{
+        .c-pawpad{
+            transform: rotate(60deg);
+
+            &:nth-of-type(1),
+            &:nth-of-type(2){
+                margin-left: auto;
+
+
+            }
+        }
+    }
+    
+
+    &--rotate180deg{
+        .c-pawpad{
+            transform: rotate(180deg);
+
+            &:nth-of-type(3),
+            &:nth-of-type(4){
+                margin-left: auto;
+            }
+
+        }
+    }
+
+
+    &--rotate240deg{
+        .c-pawpad{
+            transform: rotate(240deg);
+
+            &:nth-of-type(1),
+            &:nth-of-type(2){
+                margin-left: auto;
+
+            }
+
+        }
+    }
+}
+
+
+.c-pawpad{
+    width: 20.115px;
+    height: 20.681px;
+
+    @include mq(pc){
+        width: 36.572px;
+        height: 37.916px;
+    }
+
+}
+
+
+
+.c-waves{
+    display: flex;
+    flex-direction: row;
+    gap:0;
+    overflow-x: hidden;
+
+    &--reverse{
+        .c-wave{
+            transform: scale(-1);
+
+        }
+    }
+    
+}
+
+.c-wave{
+    width: 96px;
+    height: 45.714px;
+
+    @include mq(pc){
+        width: 252px;
+        height: 120px;
+    }
+
+
+
+}
+
+//pawpadsの共通パーツ化終了
+
+.section-transition{
+
+    &--prize-to-spot{
+        overflow: hidden;
+     
+        &__img{
+            
+        display: block;
+        width: 100%;
+        object-fit: cover;
+        aspect-ratio: 16 / 9;
+        transform: scale(1.2);
+
+        @include mq(sp){
+            margin-top: -23px;
+        }
+
+
+            @include mq(pc){
+                transform: scale(1);
+                // margin-top: -5px;
+                
+                aspect-ratio: auto;
+
+
+            }
+        }
+    }
+
+    &--requirement-to-contact{
+        overflow: hidden;
+     
+        &-img{
+            display: block;
+            width: 100%;
+            object-fit: cover;
+
+                @include mq(pc){
+                    aspect-ratio: auto;
+
+
+                }
+            }
+    }
+}
+
+

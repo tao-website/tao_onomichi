@@ -1,0 +1,72 @@
+@use "./foundation/base" as *;
+@use "./foundation/mixin" as *;
+@use "./foundation/variable" as *;
+
+//必要な要素にのみ下線、アニメーション等の特定のスタイルを付与させるためのクラスを作成する
+
+@use "./foundation/mixin" as *;
+
+.u-hidden--sp{
+    @include mq(sp){
+        display: none;
+        
+    }
+    
+}
+
+.u-hidden--pc{
+    @include mq(pc){
+        display: none;
+    }
+
+}
+
+.u-fade-in-up{
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 2s, transform 2s;
+    
+
+    &.is-in-view{
+        opacity: 1;
+        transform: translateY(0);
+
+    }
+}
+
+.u-font-radius100{
+    font-size: 30.458px;
+    font-weight: 700;
+    font-family: "Noto Sans Javanese";
+    line-height: 1.25;
+
+}
+
+.u-font-yellow{
+    color: $color-accent__yellow;
+
+}
+
+.u-font-accent-yellow{
+    font-family: "Noto Sans Javanese";
+    font-size: 30.458px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: $color-accent__yellow;
+
+    @include mq(pc){
+        
+        font-size: 49.84px;
+    }
+}
+
+.u-underline{
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+
+.u-bold{
+    font-weight: 700;
+}

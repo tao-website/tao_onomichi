@@ -1,0 +1,575 @@
+@use "../foundation/base" as *;
+@use "../foundation/mixin" as *;
+@use "../foundation/reset" as *;
+@use "../foundation/variable" as *;
+
+.entry{
+    padding-top: 32px + 32.8px;
+    overflow-x: hidden;
+
+
+    @include mq(pc){
+        padding-top: 123px;//微修正
+    }
+
+
+
+}
+
+.entry__inner{
+    @include mq(pc){
+        padding: 0 36px;
+    }
+
+}
+
+.entry__head{
+    position: relative;
+}
+
+.entry__deco{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0 auto;
+    min-width: 375px - 40px;//装飾画像の左右広がりを防止
+    z-index: -10;
+
+
+    @include mq(pc){
+        
+        min-width: 1440px;
+    
+
+    }
+    
+
+
+
+}
+
+.entry__map{
+    width: 149px;
+    border: 1px;
+    
+    @include mq(sp){
+        transform: translateX(-20px);
+    }
+
+    @include mq(pc){
+        width: 460px;
+        transform: translateY(-60px);
+        z-index: -10;
+        
+    }
+
+}
+
+.entry__cats{
+    @include mq(sp){
+        overflow: hidden;
+    }
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+    transform: translate(50px);
+
+    @include mq(pc){
+        transform: translate(-20px, -25px);
+    }
+}
+
+.entry__cat--brown{
+    width: 105px;
+    height: 63px;
+
+    @include mq(pc){
+        width: 238px;
+        height: 141px;
+    }
+
+}
+
+.entry__cat--black{
+    width: 94px;
+    height: 80px;
+    margin-left: -40px;
+    margin-top: 6px;
+
+
+    @include mq(pc){
+        width: 214px;
+        height: 181px;
+        transform: translate(-48px, 4px);
+
+    }
+
+
+}
+
+.entry__icon{
+    scale: 0.8;
+
+
+}
+
+.entry__title{
+
+}
+
+.entry__title-en{
+
+}
+
+.entry__title-ja{
+
+}
+
+.entry__body{
+    width: 100%;
+    position: relative;
+}
+
+.entry__pawpads--sp1{
+    position: absolute;
+    top: -64px;
+    left: 50%;
+    transform: translatex(115px);
+
+    @include mq(pc){
+        top: -30px;
+        right: auto;
+        left: 50%;
+        transform: translateX(620px);
+
+
+
+    }
+
+}
+
+.entry__pawpads--sp2{
+    position: absolute;
+    left: 50%;
+    transform: translatex(-165px);
+    top: 411px;//微調整
+
+    @include mq(pc){
+        top: 397px;
+        left: 50%;
+        transform: translateX(-720px);
+    }
+
+}
+.entry__pawpads--sp3{
+    position: absolute;
+    left: 50%;
+    transform: translatex(115px);
+    bottom: 361px;//微調整
+    @include mq(pc){
+        display: none;
+
+
+    }
+}
+
+
+
+.entry__steps{
+    margin: 44px auto 0;
+    text-align: center;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+
+    @include mq(pc){
+        margin: 56px  auto 70px;
+        flex-direction: row;
+    }
+}
+
+.entry__step{
+    flex-shrink: 1;
+    position: relative;
+
+
+    &--01{
+        //step2左の装飾〜〜開始
+        @include mq(pc){
+            position: relative;
+            &::before{
+            position: absolute;
+                content: "";
+                top: 220px;
+                left: 85%;
+                transform: translate(0,-50%);
+                width: 113px;
+                height: 23.596px;
+                background: url(../img/entry-step-line-pc.png) no-repeat center center / contain;
+                
+            }
+        }
+        //step2の装飾〜〜終了
+
+        .card{
+            &::before{
+                opacity: 0.6;
+            }
+        }
+    }
+
+        &--02{
+        .card{            
+            &::before{
+                opacity: 0.8;
+                
+            }
+        }
+    }
+
+    &--03{
+        //step3左の装飾〜〜開始
+        @include mq(pc){
+            position: relative;
+            &::before{
+            position: absolute;
+                content: "";
+                top: 220px;
+                right: 85%;
+                transform: translate(0,-50%);
+                width: 113px;
+                height: 23.596px;
+                background: url(../img/entry-step-line-pc.png) no-repeat center center / contain;
+                
+            }
+        }
+        //step3の装飾〜〜終了
+        .card{
+            &::before{
+                opacity: 1;
+            }
+        }
+    }
+
+    &:after{//擬似要素　step間の装飾「〜」
+        content: "";
+        position: absolute;
+        top: 104%;
+        left: 49%;
+        transform: translate(0,-50%);
+        width: 7px;
+        height: 34px;
+        flex-shrink: 0;
+        background: url(../img/entry-step-line-sp.png) no-repeat center center / contain;
+
+        @include mq(pc){
+            display: none;
+        }
+
+    }
+
+    &:last-child{
+        &:after{
+            display: none;
+        }
+    }
+
+
+    @include mq(pc){
+        &:nth-child(2){
+            margin-top: 69px;
+        }
+
+
+    }
+}
+
+
+.card{
+    
+    // background-color: $color-sub__darkblue;
+    width: 196px;
+    height: 210.519px;
+    flex-shrink: 0;
+    margin: 0 auto;
+    position: relative;
+
+    &::before{
+        content: "";
+        position: absolute;
+        background: url(../img/entry-card.png) no-repeat center center / contain;
+        inset: 0;
+        z-index: -1;
+    
+
+    }
+
+    @include mq(pc){
+        max-width: 320px;
+        width: 100%;
+        max-height: 300px;
+        height: 100%;
+    }
+
+}
+
+.card__top{
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+
+
+}
+
+.card__label{
+    color: $color-grayscale__white;
+    padding-top: 30.8px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 125%;
+    letter-spacing: 1.25;
+
+    @include mq(pc){
+        padding-top: 43px;
+
+        font-size: 20px;
+    }
+
+
+}
+
+.card__number{
+    color: $color-grayscale__white;
+    font-size: 40px;
+    font-style: italic;
+    font-weight: 600;
+    font-family: "Josefin Sans";
+    line-height: 1.25;
+    @include mq(pc){
+        font-size: 56px;
+        margin-top:0px;
+    }
+}
+
+
+.card__content{
+
+    
+
+}
+
+.card__decorations{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: -12px;
+
+    &--step1{
+        @include mq(pc){
+                margin: 10px auto 0 auto;
+                width: 80%;
+                height: auto
+        }
+
+    
+    }
+
+
+
+}
+
+.card__heart{
+    width: 15.188px;
+    height: 13.922px;
+    transform: translate(3px,6px);
+
+    @include mq(pc){
+        width: 21.697px;
+        height: 19.889px;
+        transform: translate(3px,-19px);
+    }
+}
+
+.card__smartphone{
+    width: 38.5px;
+    height: 67.9px;
+    transform: translate(10px,10px);
+    
+    @include mq(pc){
+        width: 55px;
+        height: 97px;
+        @include mq(pc){
+            transform: translate(13px, -10px);
+
+
+
+        }
+    }
+
+}
+
+.card__account{
+    width: 46.2px;
+    height: 46.2px;
+    transform: translateY(12px);
+
+    @include mq(pc){
+        width: 66px;
+        height: 66px;
+        transform: translateY(-8px);
+    }
+
+}
+
+.card__bottom{
+    margin-top: 10.7px + 10px;
+
+    @include mq(pc){
+        margin-top: 0px;
+    }
+
+
+}
+
+.card__follow{
+    border-radius: 5.6px;
+    border: 1.4px solid $color-grayscale__brown;
+    background: $color-grayscale__white;
+    // width: 83.6px;
+    width: fit-content;
+    font-size: 11px;
+    font-family: "Josefin Sans";
+    font-weight: 700;
+    display: block;
+    margin: 0 auto;
+    padding: 0 16px;
+
+
+    @include mq(pc){
+        border-radius: 8px;
+        font-size: 16px;
+        border: 2px solid $color-grayscale__brown;
+        padding: 2px 24px 0px;
+    }
+
+}
+
+.entry__description{
+    margin: 16px 0 16px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+
+
+
+    @include mq(pc){
+        margin: 24px 0 16px 0;
+    }
+}
+
+.entry__description-title{
+    font-weight: 700;
+
+    @include mq(pc){
+        font-size: 20px;
+    }
+
+}
+
+.entry__description-text{
+    font-size: 12px;
+    
+
+    @include mq(pc){
+        font-size: 16px;
+
+    }
+
+}
+
+
+.entry__description-button{
+    width: 226px;
+    padding: 8px 12px 8px calc(8px + 16.66667px + 12px + 3px);
+    font-size: 14px;
+    font-weight: 700;
+    background: $color-grayscale__white;
+    display: block;
+    margin: 0 auto;
+    position: relative;
+    margin-top: 3px;//微調整
+
+    &:hover{
+        background-color: $color-accent__yellow;
+        transition: background-color 0.3s ease,border-color 0.3s ease;
+    }
+    
+
+    &::before{
+        position: absolute;
+        content: "";
+        width: 16.6667px;
+        height: 16.6667px;
+        top: 50%;
+        left: 8.3px + 7px + 7px ;//微調整
+        transform: translate(-50%,-50%);
+        background: url(../img/c-instagram-icon.png) no-repeat center center / cover;
+    }
+
+    @include mq(pc){
+        font-size: 16px;
+        width: 254px;
+
+        &::before{
+            width: 24px - 2px;
+            height: 24px - 2px;
+
+
+        }
+    }
+}
+
+.card__camera-picture{
+    max-width: 112px;
+    width: 100%;
+    max-height: 112px;
+    height: 100%;
+
+    @include mq(pc){
+        // max-width: 160px;
+        // max-height: 160px;
+
+
+        margin: 0 auto;
+        width: 80%;
+        height: auto
+
+    }
+}
+
+// .entry__button{
+//     display: block;
+//     width: fit-content;
+//     margin: 0 auto;
+//     @include mq(pc){
+//         max-width: 437px;
+//         font-size: 20px;
+//         padding: 7px 40px 12px;
+//         margin: 0 auto 3px;
+//     }
+// }
+
+
+
+

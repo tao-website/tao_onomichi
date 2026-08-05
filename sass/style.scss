@@ -1,0 +1,21 @@
+@use "sass:map";
+
+@use "foundation/base";
+@use "foundation/mixin";
+@use "foundation/reset";
+@use "foundation/variable";
+
+@use "layout";
+@use "utility";
+@use "component";
+
+@use "project/header-10";
+@use "project/fv-20";
+@use "project/about-30";
+@use "project/entry-40";
+@use "project/prize-50";
+@use "project/spot-60";
+@use "project/qa-70";
+@use "project/requirement-80";
+@use "project/contact-90";
+@use "project/footer-95";

@@ -1,0 +1,549 @@
+@use "../foundation/base" as *;
+@use "../foundation/mixin" as *;
+@use "../foundation/reset" as *;
+@use "../foundation/variable" as *;
+
+.prize {
+    margin-top: 116.67px;
+
+
+
+    @include mq(pc){
+        margin-top: 270.97px;
+    
+    }
+
+}
+
+.prize__triangles{
+
+
+
+
+    // display: flex;
+    // flex-direction: row;
+    // justify-content: space-between;
+    // flex-shrink: 1;
+
+    position: relative;
+    top: -180px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    @include mq(sp){
+        display: none;
+    }
+
+}
+
+.prize__triangle{
+    display:block;
+    flex: 0 0 30px;
+
+    width: 35px;
+    height: 27px;
+    // border: 4px solid red;
+
+
+
+    &--reverse{
+        transform:rotate(-180deg) ;
+    }
+}
+
+.prize__triangles--upper,
+.prize__triangles--lower{
+    display: flex;
+    flex-direction: row;
+    gap: 19px;
+
+    width: 305px; // 三角形6個分の固定幅
+    flex-shrink: 0; // 縮まない
+
+
+}
+
+.prize__triangles--upper{
+    &--1st{
+        transform: translateX(24px);
+
+    }
+
+    &--2nd{
+        transform: translateX(-24px);
+    }
+}
+
+.prize__triangles--left,
+.prize__triangles--right{
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+
+    position: absolute;
+    left: 50%;
+
+
+}
+
+
+.prize__triangles--left{
+    margin-left: 7px;
+    transform: translateX(-168%);
+
+}
+
+.prize__triangles--right{
+    margin-right: -24px;
+    transform: translateX(75%);
+    
+}
+
+.prize__box {
+    padding-top: 70.33px;
+    padding-bottom: 34.67px;
+    border-radius: 24px;
+    background-color: $color-grayscale__white;
+    
+
+    position: relative;
+    max-width: 712px;
+    width: 100%;
+    margin: 0 auto;
+
+    @include mq(pc){
+        max-width: 1024px;
+        padding-bottom: 53px;
+
+
+    }
+
+}
+
+
+
+.prize__head-decoration {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: 237.6px;
+    height: 83px;
+    transform: translate(-50%,0%);
+
+    background: url(../img/prize-harf-radius-decoration.png) no-repeat center center / cover;
+
+    @include mq(pc){
+        width: 365.624px;
+        height: 148.967px;
+
+    }
+
+
+    
+
+}
+
+.prize__inner {
+
+}
+
+.prize__head {
+    margin-top: 20px;
+
+    @include mq(pc){
+        margin-top: 30px;
+    }
+
+}
+
+.prize__icon {
+
+}
+
+.prize__title {
+}
+
+.prize__title-en {
+}
+
+.prize__title-ja {
+}
+
+
+.prize__body {
+}
+
+.prize__lead-text {
+    font-size: 12px;
+    margin: -10px auto 0 auto;
+    text-align: center;
+
+    @include mq(pc){
+        font-size: 16px;
+    }
+
+}
+
+.prize__prize-cards {
+    // display: grid;
+    // grid-template-columns: repeat(2, 1fr);
+    // gap: 39px 15px;
+    // margin-top: 48px;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 39px;
+    column-gap: 15px;
+    width: 100%;
+    max-width: calc(180px * 3 + 15px * 3);
+    margin: 48px auto 0 auto;
+
+    @include mq(pc){
+        
+        row-gap: 80px;
+        column-gap: 36px;
+        max-width: calc(440px * 2 + 36px * 3);
+        margin: 82px auto 0 auto;
+
+    }
+
+
+
+}
+
+
+.prize-card {
+    text-align: center;
+    position: relative;
+    max-width: 160px;
+    width: 100%;
+
+
+    &::before{ //商品名右下の青三角の処理
+        content: "";
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        border-left: 36px solid transparent;
+        border-bottom: 36px solid $color-sub__darkblue;
+        border-radius: 0 0 8px 0;
+        z-index: 10;
+    }
+
+    &::after{ //虫眼鏡
+        content: "";
+        position: absolute;
+        right: 5.22px;
+        bottom: 5.12px;
+        width: 11.52px;
+        height: 11.52px;
+        background: url(../img/prize-icon-reserch-glass.png) no-repeat center / contain;
+        z-index: 11;
+    }
+
+    &:nth-child(2){
+        .prize-card__picture{
+            transform: scale(1.2);
+        }
+    }
+
+    &:last-child{//5枚目を中央揃え
+        grid-column: 1 / 3;
+        justify-content: center;
+        width: 50%;
+    }
+
+
+        @include mq(pc){
+            max-width: 280px;
+            &::before{ //商品名右下の青三角の処理
+            content: "";
+                border-left: 64px solid transparent;
+                border-bottom: 64px solid $color-sub__darkblue;
+                border-radius: 0 0 8px 0;
+                z-index: 10;
+            }
+
+            &::after{ //虫眼鏡
+                right: 8px;
+                bottom: 8.96px;
+                width: 20.48px;
+                height: 20.48px;
+                border-radius: 0 0 36px 0;
+
+            }
+
+            &:nth-child(1),
+            &:nth-child(2){
+                max-width: 440px;
+
+                .prize-card__picture{
+                    // &:nth-child(1),
+                    // &:nth-child(2){
+                        object-fit: cover;
+                        height: 340px;
+                    // }
+
+                }
+
+                .prize-card__name{
+                        border-radius: 0 0 24px 24px ;
+                        font-size: 20px;
+                        height: 32px + 56px + 32px;
+                }
+
+                .prize-card__head{
+                    width: 100px;
+                    height: 100px;
+
+
+                    .prize-card__label{
+                        font-size: 16px;
+                        line-height: 2.0;
+
+                    }
+
+
+                }
+
+
+
+                &::before{ //商品名右下の青三角の処理
+                    border-left: 100px solid transparent;
+                    border-bottom: 100px solid $color-sub__darkblue;
+                    border-radius: 0 0 24px 0;
+                    z-index: 10;
+                }
+
+                &::after{ //虫眼鏡
+                    right: 12.5px;
+                    bottom: 14px;
+                    width: 32px;
+                    height:32px;
+                    border-radius: 0 0 36px 0;
+                }
+            }
+        }
+
+    //ホバーアニメーション
+    &:hover{
+        opacity: 0.8;
+        transition:opacity 0.3s ease ;
+
+        .prize-card__body{
+
+            .prize-card__picture{
+                transform: scale(1.2);
+                transition: transform 0.3s ease;
+            }
+        }
+
+        .prize-card__body {
+            border: 4px solid $color-main; // または最初から任意の色
+        }
+
+        &::before{//ホバー時の三角形の色を薄い青色に変更する
+            border-bottom-color: $color-main;
+        }
+
+    }
+
+}
+
+.prize-card__head {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    top: 0;
+    left: 50%;
+    padding: 5.76px 15.04px;
+    background: url(../img/prize-card-label.png) no-repeat center / cover;
+    transform: translate(-50%,-50%);
+    z-index: 20;
+
+    @include mq(pc){
+        width: 80px;
+        height: 80px;
+        padding: 9.6px 25px;
+
+    }
+
+}
+
+.prize-card__label {
+    font-size: 7.68px;
+    font-weight: 700;
+    color: $color-grayscale__white;
+    @include mq(pc){
+        font-size: 12.8px;
+    }
+}
+
+.prize-card__number {
+    font-weight: 700;
+    font-size: 23px;
+    color: $color-grayscale__white;
+    line-height: 1;
+    font-family: $font-en-body;
+
+
+    @include mq(pc){
+        font-size: 38.4px;
+        line-height: 1;
+    }
+
+
+}
+
+.prize-card__body {
+    border-radius: 8px;
+    overflow: hidden;//２枚目と４枚目の拡大ではみ出す分を非表示にする処理
+
+        @include mq(pc){
+        border-radius: 24px;
+
+    }
+
+
+}
+
+.prize-card__picture {
+    border-radius: 8px 8px 0 0 ;
+    width: 100%;
+    height: 240px;
+    @include mq(sp){
+        height: auto;
+    }
+
+    display: block;
+    @include mq(pc){
+        border-radius: 24px 24px 0 0 ;
+    }
+
+}
+
+.prize-card__name {
+    border-radius: 0 0 24px 24px ;
+    background-color: $color-grayscale__gray;
+    font-size: 12px;
+    font-weight: 700;
+    height: 56px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+
+
+    @include mq(pc){
+
+
+        border-radius: 0 0 16px 16px ;
+        font-size: 16px;
+        height: 81px;
+    }
+}
+.prize__button{
+    margin: 18px auto 0;
+    font-weight: 700;
+
+
+    @include mq(pc){
+        font-size: 20px;
+        margin: 40px auto 0;
+        padding: 7px 40px 12px;
+    }
+
+
+}
+
+.prize__modal{
+    z-index: 100;
+    border: none;
+    position: fixed;
+    inset: 0px;
+    margin: auto;
+    max-width: 336px;
+    width: 100%;
+    height: 480px;
+    text-align: center;
+    padding: 0;
+    border-radius: 5%;
+    overscroll-behavior-y: none;
+    opacity: 0;
+    
+
+    &[open]{
+        opacity: 1;
+        transition: 0.3s ease;
+    }
+
+    
+
+ 
+    &::backdrop{
+        opacity: 0.8;
+        background: black;
+        transition: opacity 1s ease;
+
+    }
+
+    @include mq(pc){
+        max-width: 480px;
+        height: 650px;
+
+    }
+}
+
+.modal__picture{
+    display: block;
+    border-radius: 5% 5% 0 0;
+
+
+
+
+}
+
+.modal__body{
+    margin-top: 39px;
+
+    @include mq(pc){
+        margin-top: 32px;
+    }
+
+
+}
+
+.modal__menu{
+    font-weight: 700; 
+    font-size: 20px;
+}    
+
+.modal__description{
+    font-size: 12px;
+    margin-top: 12px;
+    margin-bottom: 16px;
+
+    @include mq(pc){
+        font-size: 16px;
+        margin-bottom: 24px;
+    }
+
+}
+
+.modal__button{
+
+}
+
+
+
+
+
+
+
+

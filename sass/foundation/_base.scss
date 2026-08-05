@@ -1,0 +1,49 @@
+//bodyタグ、aタグ、imgタグなどサイト全体にスタイルを適用する記述
+@use "./mixin" as *;
+@use "./variable" as *;
+
+
+body{
+  color:$color-grayscale__brown;
+  font-family: $font-ja-body;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+  background-color: $color-sub__lightblue;
+  font-style: normal;
+//   color: red !important;
+  
+  @include mq(pc){
+    font-size: 16px;
+  }
+}
+
+a{
+    &:hover{
+        opacity: 0.8;
+        color: $color-sub__darkblue;
+        transition: opacity,color,0.3s ease;
+    }
+}
+
+
+html{
+    @include mq(pc){
+        scroll-behavior: smooth;//auto or smooth
+
+    }
+
+}
+
+.fade-in-up{
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 2s, transform 2s;
+    
+
+    &.is-in-view{
+        opacity: 1;
+        transform: translateY(0);
+
+    }
+}
